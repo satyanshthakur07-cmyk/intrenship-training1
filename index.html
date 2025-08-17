@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surface Area of Cylinder</title>
+  <style>
+    /* Background */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #f5f5dc); /* Purple to Beige */
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 320px;
+      color: #fff;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #6a11cb; /* Purple */
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 15px 0;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4b0082; /* Darker purple on hover */
+    }
+
+    .result {
+      font-size: 18px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <main class="glass-card">
+    <h2>Surface Area of Cylinder</h2>
+    <input type="number" id="radius" placeholder="Radius">
+    <input type="number" id="height" placeholder="Height">
+    <button onclick="cylinderArea()">Calculate</button>
+    <div class="result" id="cylinderResult"></div>
+    <a class="btn" href="index.html">Back</a>
+  </main>
+
+  <script>
+    function cylinderArea(){
+      let r = parseFloat(document.getElementById('radius').value);
+      let h = parseFloat(document.getElementById('height').value);
+      if(isNaN(r) || isNaN(h) || r<=0 || h<=0){
+        document.getElementById('cylinderResult').innerText = "Please enter valid values.";
+        return;
+      }
+      let area = 2 * Math.PI * r * (r + h);
+      document.getElementById('cylinderResult').innerText = 'Surface Area: ' + area.toFixed(2);
+    }
+  </script>
+</body>
+</html>
